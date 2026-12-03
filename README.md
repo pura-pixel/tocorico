@@ -1,6 +1,6 @@
 # トコリコ 公開ページ
 
-「トコリコ」の公式ホームページと、利用規約・プライバシーポリシーなどの公開ページ(GitHub Pages)です。tocorico.jp につなぐ予定です(つなぐまでは https://pura-pixel.github.io/tocorico/)。
+「トコリコ」の公式ホームページと、利用規約・プライバシーポリシーなどの公開ページ(GitHub Pages)です。住所は https://tocorico.jp/ です(前の https://pura-pixel.github.io/tocorico/ は tocorico.jp へ移ります)。
 
 - ホームページ(トップ):index.html
 - 予約の紹介ページ:booking.html(/booking)

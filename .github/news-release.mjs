@@ -25,10 +25,11 @@ export const LIVE_URL = 'https://tocorico.jp/news.json';
 export const SECOND_READ_MS = 60 * 1000;
 export const LIVE_WAIT_MS = 15 * 60 * 1000;
 // news.json の1件に書ける項目(アプリ src/js/app/news.js と中継役 relay/src/news-push.js が読む物)
-export const NEWS_KEYS = ['id', 'date', 'title', 'body', 'important', 'update', 'olderThan', 'updateOlderThan', 'push', 'pushForce'];
+export const NEWS_KEYS = ['id', 'date', 'title', 'body', 'important', 'update', 'olderThan', 'updateOlderThan', 'push', 'pushForce', 'pushTitle', 'pushBody'];
 const VER_RE = /^\d+(\.\d+){0,2}$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
-const PUSH_TITLE_MAX = 40; // 中継役が通知で送る題名の長さの上限(超えると送らない。relay/README-news.md)
+// 中継役が通知で送る題と本文の長さの上限(無い・超えると送らない。中継役の NEWS_PUSH_TITLE_MAX・NEWS_PUSH_BODY_MAX と同じ値か、試験 news-release が比べる。TB-511)
+export const PUSH_TITLE_MAX = 24, PUSH_BODY_MAX = 90;
 
 // 版の比べ('1.10' > '1.9'・'1.5' = '1.5.0')。a が新しければ正
 export function verCmp(a, b) {
@@ -67,7 +68,14 @@ export function checkWaiting(waiting, news) {
     if (n.date !== undefined && (typeof n.date !== 'string' || !DATE_RE.test(n.date))) p.push(at + ':date が「2026-12-01」の形でない(書かなければ出した日)');
     ['important', 'update', 'push', 'pushForce'].forEach((k) => { if (n[k] !== undefined && typeof n[k] !== 'boolean') p.push(at + ':' + k + ' は true か false'); });
     ['olderThan', 'updateOlderThan'].forEach((k) => { if (n[k] !== undefined && (typeof n[k] !== 'string' || !VER_RE.test(n[k]))) p.push(at + ':' + k + ' が「1.5」の形でない'); });
-    if (n.push === true && typeof n.title === 'string' && [...n.title].length > PUSH_TITLE_MAX) p.push(at + ':push の題名が' + PUSH_TITLE_MAX + '字を超える(中継役が通知を送らない)');
+    ['pushTitle', 'pushBody'].forEach((k) => { if (n[k] !== undefined && typeof n[k] !== 'string') p.push(at + ':' + k + ' は文字'); });
+    if (n.push === true) { // 通知の題と本文(中継役が送らない形を、置いたときに見つける。TB-511)
+      [['pushTitle', '通知の題', PUSH_TITLE_MAX], ['pushBody', '通知の本文', PUSH_BODY_MAX]].forEach(([k, name, max]) => {
+        const len = typeof n[k] === 'string' ? [...n[k].trim()].length : 0;
+        if (!len) p.push(at + ':push なのに' + name + '(' + k + ')が無い(中継役が通知を送らない)');
+        else if (len > max) p.push(at + ':' + name + '(' + k + ')が' + max + '字を超える(' + len + '字。中継役が通知を送らない)');
+      });
+    }
   });
   return p;
 }

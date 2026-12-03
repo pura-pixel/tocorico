@@ -45,7 +45,10 @@ https://tocorico.jp/news.json
 
 ### 通知でも届ける(push・pushForce)
 - "push": true を付けた1件は、「アップデートのお知らせ」をオンにしている iPhone にプッシュ通知でも届きます。
-  本文は題名だけです(40字まで。超えると送らず、メールでお知らせします)。押すと、アプリのお知らせでその1件が開きます。
+  通知には "pushTitle"(通知の題)と "pushBody"(通知の本文)が要ります。ロック画面では、上から アプリの名前「トコリコ」→ 太字の題 → 本文 と出ます。
+  押すと、アプリのお知らせでその1件が開きます(お知らせの一覧の title・body はそのまま出ます)。
+- 通知の題は 24字まで(ロック画面の1行)、通知の本文は 90字まで(ロック画面の4行ほど)。絵文字も1字に数えます。
+  無いとき・長いときは送らず、メールでお知らせします(直すと、直したときから30分待って送ります)。
 - 届けるのは、見つけてから30分たったあと・日本時間 10〜20時・日付が7日以内の項目だけです。
 - 30日に2回までです。3回目からは送らずに止め、メールでお知らせします。どうしても届けたいときだけ "pushForce": true を付けます(上限だけを外します)。
 - 宣伝や売り込みの言葉は使いません(新しい機能・直したことだけ)。
@@ -76,6 +79,8 @@ GitHub Actions(`.github/workflows/news-release.yml`)が5分ごとに App Store(�
            "title": "バージョン 1.5 の最新情報",
            "body": "・〇〇を直しました。\n・〇〇ができるようになりました。",
            "push": true,
+           "pushTitle": "バージョン 1.5 が出ました",
+           "pushBody": "〇〇ができるようになりました。",
            "update": true,
            "updateOlderThan": "1.5"
          }
@@ -84,7 +89,7 @@ GitHub Actions(`.github/workflows/news-release.yml`)が5分ごとに App Store(�
    }
    ```
    - 何も待たせていないときは `{ "items": [] }`。2件以上は `items` に並べる
-   - `news` に書けるのは上の「項目」の表と `push`・`pushForce` だけ。`id` は news.json とも置き場の中とも重ねない
+   - `news` に書けるのは上の「項目」の表と `push`・`pushForce`・`pushTitle`・`pushBody` だけ。`id` は news.json とも置き場の中とも重ねない
    - 置いて5分ほどで、Actions が形を確かめます。形が違うと Actions が失敗し、GitHub から失敗のメールが届きます(news.json は書きません)
 3. 配信になると、5〜10分ほどで news.json に入り、tocorico.jp/news.json に出ます(Actions が出たのを確かめます。`push: true` なら、中継役がそのあと30分待ってから通知を送ります=日本時間 10〜20時)
 4. 出たかは、Actions の画面か https://tocorico.jp/news.json で見られます
