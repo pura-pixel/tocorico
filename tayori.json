@@ -150,6 +150,7 @@
         ]
       },
       "power": {
+        "plug": "need",
         "specs": [
           {
             "label": "電圧",
@@ -223,7 +224,8 @@
           "name": "k.ride",
           "usage": "タクシーを呼ぶ。行き先は日本語で検索でき、運転手とは自動翻訳のチャットでやり取りできます。乗る前に料金の目安がわかります。",
           "beforeTrip": "アプリを入れ、日本の電話番号でSMS認証をしてアカウントを作る。支払いに使うカードを登録しておくと、降りるときに自動で支払われます。",
-          "appStoreUrl": "https://apps.apple.com/jp/app/k-ride-taxi-cab-travel/id6474654222"
+          "appStoreUrl": "https://apps.apple.com/jp/app/k-ride-taxi-cab-travel/id6474654222",
+          "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.kakaomobility.kride"
         }
       ],
       "appsSourceLinks": [
@@ -324,6 +326,7 @@
         ]
       },
       "power": {
+        "plug": "same",
         "specs": [
           {
             "label": "電圧",
@@ -396,7 +399,8 @@
           "name": "Uber",
           "usage": "タクシーを呼ぶ。アプリは日本語で使え、乗る前に料金の目安がわかります。",
           "beforeTrip": "日本で使っている Uber のアカウントがそのまま使えます。なければアプリを入れて登録し、クレジットカードを登録しておく。",
-          "appStoreUrl": "https://apps.apple.com/jp/app/id368677368"
+          "appStoreUrl": "https://apps.apple.com/jp/app/id368677368",
+          "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.ubercab"
         }
       ],
       "appsSourceLinks": [
@@ -530,6 +534,7 @@
         ]
       },
       "power": {
+        "plug": "maybe",
         "specs": [
           {
             "label": "電圧",
@@ -603,14 +608,16 @@
           "name": "Alipay",
           "usage": "お店やタクシーでの支払い。店のQRコードを読み取るか、自分の支払いコードを見せて払います。",
           "beforeTrip": "アプリを入れ、日本の電話番号で登録し、クレジットカードを結び付ける。パスポートで本人確認もしておくと、使える金額の上限が上がります。",
-          "appStoreUrl": "https://apps.apple.com/jp/app/alipay/id333206289"
+          "appStoreUrl": "https://apps.apple.com/jp/app/alipay/id333206289",
+          "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.eg.android.AlipayGphone"
         },
         {
           "labelTag": "配車",
           "name": "DiDi",
           "usage": "タクシーや配車を呼ぶ。アプリは英語で使え、乗る前に料金の目安がわかります。",
           "beforeTrip": "アプリを入れ、日本の電話番号で登録し、クレジットカードを登録しておく。",
-          "appStoreUrl": "https://apps.apple.com/jp/app/didi-china-ride-hailing/id554499054"
+          "appStoreUrl": "https://apps.apple.com/jp/app/didi-china-ride-hailing/id554499054",
+          "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.sdu.didi.psnger"
         }
       ],
       "appsSourceLinks": [
@@ -693,6 +700,7 @@
         ]
       },
       "power": {
+        "plug": "need",
         "specs": [
           {
             "label": "電圧",
@@ -765,7 +773,8 @@
           "name": "Uber",
           "usage": "タクシーや配車を呼ぶ。アプリは日本語で使え、乗る前に料金の目安がわかります。",
           "beforeTrip": "日本で使っている Uber のアカウントがそのまま使えます。なければアプリを入れて登録し、クレジットカードを登録しておく。",
-          "appStoreUrl": "https://apps.apple.com/jp/app/id368677368"
+          "appStoreUrl": "https://apps.apple.com/jp/app/id368677368",
+          "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.ubercab"
         }
       ],
       "appsSourceLinks": [
@@ -848,6 +857,7 @@
         ]
       },
       "power": {
+        "plug": "need",
         "specs": [
           {
             "label": "電圧",
@@ -1051,6 +1061,7 @@
         ]
       },
       "power": {
+        "plug": "maybe",
         "specs": [
           {
             "label": "電圧",
@@ -1123,7 +1134,8 @@
           "name": "Grab",
           "usage": "車やタクシーを呼ぶ。行き先は地図や検索で指定でき、呼ぶ前に料金がわかります。\n乗る前に、車のナンバーがアプリの表示と同じか確かめてください。",
           "beforeTrip": "アプリを入れ、日本の電話番号でSMS認証をしてアカウントを作る。クレジットカードを登録しておけば、降りるときに自動で支払われます。",
-          "appStoreUrl": "https://apps.apple.com/jp/app/grab-%E3%82%BF%E3%82%AF%E3%82%B7%E3%83%BC%E3%81%A8%E3%83%95%E3%83%BC%E3%83%89%E3%83%87%E3%83%AA%E3%83%90%E3%83%AA%E3%83%BC/id647268330"
+          "appStoreUrl": "https://apps.apple.com/jp/app/grab-%E3%82%BF%E3%82%AF%E3%82%B7%E3%83%BC%E3%81%A8%E3%83%95%E3%83%BC%E3%83%89%E3%83%87%E3%83%AA%E3%83%90%E3%83%AA%E3%83%BC/id647268330",
+          "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.grabtaxi.passenger"
         }
       ],
       "appsSourceLinks": [
@@ -1251,6 +1263,7 @@
         ]
       },
       "power": {
+        "plug": "maybe",
         "specs": [
           {
             "label": "電圧",
@@ -1323,7 +1336,8 @@
           "name": "Grab",
           "usage": "車やバイクタクシーを呼ぶ。行き先は地図や検索で指定でき、呼ぶ前に料金がわかります。\n乗る前に、車のナンバーがアプリの表示と同じか確かめてください。",
           "beforeTrip": "アプリを入れ、日本の電話番号でSMS認証をしてアカウントを作る。クレジットカードを登録しておけば、降りるときに自動で支払われます。",
-          "appStoreUrl": "https://apps.apple.com/jp/app/grab-%E3%82%BF%E3%82%AF%E3%82%B7%E3%83%BC%E3%81%A8%E3%83%95%E3%83%BC%E3%83%89%E3%83%87%E3%83%AA%E3%83%90%E3%83%AA%E3%83%BC/id647268330"
+          "appStoreUrl": "https://apps.apple.com/jp/app/grab-%E3%82%BF%E3%82%AF%E3%82%B7%E3%83%BC%E3%81%A8%E3%83%95%E3%83%BC%E3%83%89%E3%83%87%E3%83%AA%E3%83%90%E3%83%AA%E3%83%BC/id647268330",
+          "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.grabtaxi.passenger"
         }
       ],
       "appsSourceLinks": [
@@ -1418,6 +1432,7 @@
         ]
       },
       "power": {
+        "plug": "need",
         "specs": [
           {
             "label": "電圧",
@@ -1490,7 +1505,8 @@
           "name": "Grab",
           "usage": "車やタクシーを呼ぶ。行き先は地図や検索で指定でき、呼ぶ前に料金がわかります。\n乗る前に、車のナンバーがアプリの表示と同じか確かめてください。",
           "beforeTrip": "アプリを入れ、日本の電話番号でSMS認証をしてアカウントを作る。クレジットカードを登録しておけば、降りるときに自動で支払われます。",
-          "appStoreUrl": "https://apps.apple.com/jp/app/grab-%E3%82%BF%E3%82%AF%E3%82%B7%E3%83%BC%E3%81%A8%E3%83%95%E3%83%BC%E3%83%89%E3%83%87%E3%83%AA%E3%83%90%E3%83%AA%E3%83%BC/id647268330"
+          "appStoreUrl": "https://apps.apple.com/jp/app/grab-%E3%82%BF%E3%82%AF%E3%82%B7%E3%83%BC%E3%81%A8%E3%83%95%E3%83%BC%E3%83%89%E3%83%87%E3%83%AA%E3%83%90%E3%83%AA%E3%83%BC/id647268330",
+          "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.grabtaxi.passenger"
         }
       ],
       "appsSourceLinks": [
@@ -1597,6 +1613,7 @@
         ]
       },
       "power": {
+        "plug": "need",
         "specs": [
           {
             "label": "電圧",
@@ -1670,7 +1687,8 @@
           "name": "Grab",
           "usage": "車やタクシーを呼ぶ。行き先は地図や検索で指定でき、呼ぶ前に料金がわかります。\n乗る前に、車のナンバーがアプリの表示と同じか確かめてください。",
           "beforeTrip": "アプリを入れ、日本の電話番号でSMS認証をしてアカウントを作る。クレジットカードを登録しておけば、降りるときに自動で支払われます。",
-          "appStoreUrl": "https://apps.apple.com/jp/app/grab-%E3%82%BF%E3%82%AF%E3%82%B7%E3%83%BC%E3%81%A8%E3%83%95%E3%83%BC%E3%83%89%E3%83%87%E3%83%AA%E3%83%90%E3%83%AA%E3%83%BC/id647268330"
+          "appStoreUrl": "https://apps.apple.com/jp/app/grab-%E3%82%BF%E3%82%AF%E3%82%B7%E3%83%BC%E3%81%A8%E3%83%95%E3%83%BC%E3%83%89%E3%83%87%E3%83%AA%E3%83%90%E3%83%AA%E3%83%BC/id647268330",
+          "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.grabtaxi.passenger"
         }
       ],
       "appsSourceLinks": [
@@ -1797,6 +1815,7 @@
         ]
       },
       "power": {
+        "plug": "maybe",
         "specs": [
           {
             "label": "電圧",
@@ -1869,7 +1888,8 @@
           "name": "Grab",
           "usage": "タクシーや車を呼ぶ。乗る前に料金の目安がわかり、運転手に行き先を説明しなくて済みます。",
           "beforeTrip": "日本にいるうちにアプリを入れ、電話番号のSMS認証でアカウントを作る。クレジットカードを登録しておくと、降りるときに自動で支払われます。",
-          "appStoreUrl": "https://apps.apple.com/jp/app/grab-%E3%82%BF%E3%82%AF%E3%82%B7%E3%83%BC%E3%81%A8%E3%83%95%E3%83%BC%E3%83%89%E3%83%87%E3%83%AA%E3%83%90%E3%83%AA%E3%83%BC/id647268330"
+          "appStoreUrl": "https://apps.apple.com/jp/app/grab-%E3%82%BF%E3%82%AF%E3%82%B7%E3%83%BC%E3%81%A8%E3%83%95%E3%83%BC%E3%83%89%E3%83%87%E3%83%AA%E3%83%90%E3%83%AA%E3%83%BC/id647268330",
+          "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.grabtaxi.passenger"
         }
       ],
       "appsSourceLinks": [
@@ -1993,6 +2013,7 @@
         ]
       },
       "power": {
+        "plug": "need",
         "specs": [
           {
             "label": "電圧",
@@ -2065,14 +2086,16 @@
           "name": "Grab",
           "usage": "タクシーや車、バイクを呼ぶ。乗る前に料金の目安がわかり、運転手に行き先を説明しなくて済みます。",
           "beforeTrip": "日本にいるうちにアプリを入れ、電話番号のSMS認証でアカウントを作る。クレジットカードを登録しておくと、降りるときに自動で支払われます。",
-          "appStoreUrl": "https://apps.apple.com/jp/app/grab-%E3%82%BF%E3%82%AF%E3%82%B7%E3%83%BC%E3%81%A8%E3%83%95%E3%83%BC%E3%83%89%E3%83%87%E3%83%AA%E3%83%90%E3%83%AA%E3%83%BC/id647268330"
+          "appStoreUrl": "https://apps.apple.com/jp/app/grab-%E3%82%BF%E3%82%AF%E3%82%B7%E3%83%BC%E3%81%A8%E3%83%95%E3%83%BC%E3%83%89%E3%83%87%E3%83%AA%E3%83%90%E3%83%AA%E3%83%BC/id647268330",
+          "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.grabtaxi.passenger"
         },
         {
           "labelTag": "配車",
           "name": "Gojek",
           "usage": "Grabと同じように車やバイクを呼べます。地域や時間帯によってつかまりやすさが違うので、両方あると安心です。",
           "beforeTrip": "日本にいるうちにアプリを入れ、電話番号のSMS認証でアカウントを作る。",
-          "appStoreUrl": "https://apps.apple.com/jp/app/gojek/id944875099"
+          "appStoreUrl": "https://apps.apple.com/jp/app/gojek/id944875099",
+          "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.gojek.app"
         }
       ],
       "appsSourceLinks": [
@@ -2148,6 +2171,7 @@
         ]
       },
       "power": {
+        "plug": "same",
         "specs": [
           {
             "label": "電圧",
@@ -2221,7 +2245,8 @@
           "name": "Uber",
           "usage": "車を呼ぶ。乗る前に料金がわかり、運転手に行き先を説明しなくて済みます。チップもアプリから払えます。",
           "beforeTrip": "日本にいるうちにアプリを入れ、電話番号のSMS認証でアカウントを作る。クレジットカードを登録しておくと、降りるときに自動で支払われます。",
-          "appStoreUrl": "https://apps.apple.com/jp/app/%E3%82%A6%E3%83%BC%E3%83%90%E3%83%BC-uber-taxi-%E3%82%BF%E3%82%AF%E3%82%B7%E3%83%BC%E9%85%8D%E8%BB%8A%E3%82%A2%E3%83%97%E3%83%AA/id368677368"
+          "appStoreUrl": "https://apps.apple.com/jp/app/%E3%82%A6%E3%83%BC%E3%83%90%E3%83%BC-uber-taxi-%E3%82%BF%E3%82%AF%E3%82%B7%E3%83%BC%E9%85%8D%E8%BB%8A%E3%82%A2%E3%83%97%E3%83%AA/id368677368",
+          "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.ubercab"
         }
       ],
       "appsSourceLinks": [
@@ -2297,6 +2322,7 @@
         ]
       },
       "power": {
+        "plug": "same",
         "specs": [
           {
             "label": "電圧",
@@ -2369,7 +2395,8 @@
           "name": "STROLL",
           "usage": "グアムの配車アプリで、車を呼べます。日本語表示に対応し、料金は呼ぶときに決まります。",
           "beforeTrip": "日本にいるうちにアプリを入れ、電話番号のSMS認証でアカウントを作る。日本のクレジットカードを登録しておくと、降りるときに自動で支払われます。",
-          "appStoreUrl": "https://apps.apple.com/jp/app/stroll-%EC%8A%A4%ED%8A%B8%EB%A1%A4-%E3%82%B9%E3%83%88%E3%83%AD%E3%83%BC%E3%83%AB/id1571713681"
+          "appStoreUrl": "https://apps.apple.com/jp/app/stroll-%EC%8A%A4%ED%8A%B8%EB%A1%A4-%E3%82%B9%E3%83%88%E3%83%AD%E3%83%BC%E3%83%AB/id1571713681",
+          "googlePlayUrl": "https://play.google.com/store/apps/details?id=stroll.guam.customer"
         }
       ],
       "appsSourceLinks": [
@@ -2472,6 +2499,7 @@
         ]
       },
       "power": {
+        "plug": "need",
         "specs": [
           {
             "label": "電圧",
@@ -2544,14 +2572,16 @@
           "name": "Uber",
           "usage": "タクシーや配車を呼ぶ。日本語で使え、乗る前に料金の目安がわかります。",
           "beforeTrip": "アプリを入れ、日本の電話番号でSMS認証をしてアカウントを作る。クレジットカードを登録しておくと、降りるときに自動で支払われます。",
-          "appStoreUrl": "https://apps.apple.com/jp/app/%E3%82%A6%E3%83%BC%E3%83%90%E3%83%BC-uber-taxi-%E3%82%BF%E3%82%AF%E3%82%B7%E3%83%BC%E9%85%8D%E8%BB%8A%E3%82%A2%E3%83%97%E3%83%AA/id368677368"
+          "appStoreUrl": "https://apps.apple.com/jp/app/%E3%82%A6%E3%83%BC%E3%83%90%E3%83%BC-uber-taxi-%E3%82%BF%E3%82%AF%E3%82%B7%E3%83%BC%E9%85%8D%E8%BB%8A%E3%82%A2%E3%83%97%E3%83%AA/id368677368",
+          "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.ubercab"
         },
         {
           "labelTag": "配車",
           "name": "G7 TAXI",
           "usage": "パリの大手タクシー会社のアプリ。英語で使え、英語を話す運転手を指定することもできます。",
           "beforeTrip": "アプリを入れてアカウントを作り、クレジットカードを登録しておくと、降りるときにアプリで支払えます。",
-          "appStoreUrl": "https://apps.apple.com/jp/app/g7-taxi-commande-de-taxi/id402196027"
+          "appStoreUrl": "https://apps.apple.com/jp/app/g7-taxi-commande-de-taxi/id402196027",
+          "googlePlayUrl": "https://play.google.com/store/apps/details?id=fr.taxisg7.grandpublic"
         }
       ],
       "appsSourceLinks": [
@@ -2670,6 +2700,7 @@
         ]
       },
       "power": {
+        "plug": "need",
         "specs": [
           {
             "label": "電圧",
@@ -2742,7 +2773,8 @@
           "name": "Freenow by Lyft",
           "usage": "正規のタクシーを呼ぶ。英語で使え、ローマ・ミラノなどの主要都市で使えます。",
           "beforeTrip": "アプリを入れてアカウントを作り、クレジットカードを登録しておくと、降りるときにアプリで支払えます。",
-          "appStoreUrl": "https://apps.apple.com/jp/app/freenow-by-lyft-taxi-more/id357852748"
+          "appStoreUrl": "https://apps.apple.com/jp/app/freenow-by-lyft-taxi-more/id357852748",
+          "googlePlayUrl": "https://play.google.com/store/apps/details?id=taxi.android.client"
         }
       ],
       "appsSourceLinks": [
@@ -2864,6 +2896,7 @@
         ]
       },
       "power": {
+        "plug": "need",
         "specs": [
           {
             "label": "電圧",
@@ -2935,14 +2968,16 @@
           "name": "Uber",
           "usage": "タクシーや配車を呼ぶ。日本語で使え、乗る前に料金の目安がわかります。",
           "beforeTrip": "アプリを入れ、日本の電話番号でSMS認証をしてアカウントを作る。クレジットカードを登録しておくと、降りるときに自動で支払われます。",
-          "appStoreUrl": "https://apps.apple.com/jp/app/%E3%82%A6%E3%83%BC%E3%83%90%E3%83%BC-uber-taxi-%E3%82%BF%E3%82%AF%E3%82%B7%E3%83%BC%E9%85%8D%E8%BB%8A%E3%82%A2%E3%83%97%E3%83%AA/id368677368"
+          "appStoreUrl": "https://apps.apple.com/jp/app/%E3%82%A6%E3%83%BC%E3%83%90%E3%83%BC-uber-taxi-%E3%82%BF%E3%82%AF%E3%82%B7%E3%83%BC%E9%85%8D%E8%BB%8A%E3%82%A2%E3%83%97%E3%83%AA/id368677368",
+          "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.ubercab"
         },
         {
           "labelTag": "配車",
           "name": "Freenow by Lyft",
           "usage": "正規のタクシーを呼ぶ。英語で使え、マドリード・バルセロナなどで使えます。",
           "beforeTrip": "アプリを入れてアカウントを作り、クレジットカードを登録しておくと、降りるときにアプリで支払えます。",
-          "appStoreUrl": "https://apps.apple.com/jp/app/freenow-by-lyft-taxi-more/id357852748"
+          "appStoreUrl": "https://apps.apple.com/jp/app/freenow-by-lyft-taxi-more/id357852748",
+          "googlePlayUrl": "https://play.google.com/store/apps/details?id=taxi.android.client"
         }
       ],
       "appsSourceLinks": [
@@ -3044,6 +3079,7 @@
         ]
       },
       "power": {
+        "plug": "need",
         "specs": [
           {
             "label": "電圧",
@@ -3116,14 +3152,16 @@
           "name": "Freenow by Lyft",
           "usage": "正規のタクシーを呼ぶ。英語で使え、ベルリン・ミュンヘン・フランクフルトなどで使えます。",
           "beforeTrip": "アプリを入れてアカウントを作り、クレジットカードを登録しておくと、降りるときにアプリで支払えます。",
-          "appStoreUrl": "https://apps.apple.com/jp/app/freenow-by-lyft-taxi-more/id357852748"
+          "appStoreUrl": "https://apps.apple.com/jp/app/freenow-by-lyft-taxi-more/id357852748",
+          "googlePlayUrl": "https://play.google.com/store/apps/details?id=taxi.android.client"
         },
         {
           "labelTag": "配車",
           "name": "Uber",
           "usage": "タクシーや配車を呼ぶ。日本語で使え、乗る前に料金の目安がわかります。",
           "beforeTrip": "アプリを入れ、日本の電話番号でSMS認証をしてアカウントを作る。クレジットカードを登録しておくと、降りるときに自動で支払われます。",
-          "appStoreUrl": "https://apps.apple.com/jp/app/%E3%82%A6%E3%83%BC%E3%83%90%E3%83%BC-uber-taxi-%E3%82%BF%E3%82%AF%E3%82%B7%E3%83%BC%E9%85%8D%E8%BB%8A%E3%82%A2%E3%83%97%E3%83%AA/id368677368"
+          "appStoreUrl": "https://apps.apple.com/jp/app/%E3%82%A6%E3%83%BC%E3%83%90%E3%83%BC-uber-taxi-%E3%82%BF%E3%82%AF%E3%82%B7%E3%83%BC%E9%85%8D%E8%BB%8A%E3%82%A2%E3%83%97%E3%83%AA/id368677368",
+          "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.ubercab"
         }
       ],
       "appsSourceLinks": [
@@ -3231,6 +3269,7 @@
         ]
       },
       "power": {
+        "plug": "need",
         "specs": [
           {
             "label": "電圧",
@@ -3303,7 +3342,8 @@
           "name": "Uber",
           "usage": "車を呼ぶ。行き先を入れると乗る前に料金がわかり、支払いは登録したカードで自動です。",
           "beforeTrip": "日本でアプリを入れ、アカウントを作ってクレジットカードを登録しておく。\n日本で使っているアカウントがそのまま使えます。",
-          "appStoreUrl": "https://apps.apple.com/jp/app/uber/id368677368"
+          "appStoreUrl": "https://apps.apple.com/jp/app/uber/id368677368",
+          "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.ubercab"
         }
       ],
       "appsSourceLinks": [
@@ -3425,6 +3465,7 @@
         ]
       },
       "power": {
+        "plug": "same",
         "specs": [
           {
             "label": "電圧",
@@ -3497,7 +3538,8 @@
           "name": "Uber",
           "usage": "車を呼ぶ。行き先を入れると乗る前に料金がわかり、支払いは登録したカードで自動です。\nチップは降りたあとアプリで払えます。",
           "beforeTrip": "日本でアプリを入れ、アカウントを作ってクレジットカードを登録しておく。\n日本で使っているアカウントがそのまま使えます。",
-          "appStoreUrl": "https://apps.apple.com/jp/app/uber/id368677368"
+          "appStoreUrl": "https://apps.apple.com/jp/app/uber/id368677368",
+          "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.ubercab"
         }
       ],
       "appsSourceLinks": [
@@ -3604,6 +3646,7 @@
         ]
       },
       "power": {
+        "plug": "same",
         "specs": [
           {
             "label": "電圧",
@@ -3676,7 +3719,8 @@
           "name": "Uber",
           "usage": "車を呼ぶ。行き先を入れると乗る前に料金がわかり、支払いは登録したカードで自動です。\nチップは降りたあとアプリで払えます。",
           "beforeTrip": "日本でアプリを入れ、アカウントを作ってクレジットカードを登録しておく。\n日本で使っているアカウントがそのまま使えます。",
-          "appStoreUrl": "https://apps.apple.com/jp/app/uber/id368677368"
+          "appStoreUrl": "https://apps.apple.com/jp/app/uber/id368677368",
+          "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.ubercab"
         }
       ],
       "appsSourceLinks": [
@@ -3794,6 +3838,7 @@
         ]
       },
       "power": {
+        "plug": "need",
         "specs": [
           {
             "label": "電圧",
@@ -3865,7 +3910,8 @@
           "name": "Uber",
           "usage": "車を呼ぶ。行き先を入れると乗る前に料金がわかり、支払いは登録したカードで自動です。",
           "beforeTrip": "日本でアプリを入れ、アカウントを作ってクレジットカードを登録しておく。\n日本で使っているアカウントがそのまま使えます。",
-          "appStoreUrl": "https://apps.apple.com/jp/app/uber/id368677368"
+          "appStoreUrl": "https://apps.apple.com/jp/app/uber/id368677368",
+          "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.ubercab"
         }
       ],
       "appsSourceLinks": [
