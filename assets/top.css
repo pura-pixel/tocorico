@@ -55,6 +55,15 @@ h1,h2,h3,p{margin:0}
 .store--big img{height:56px}
 .store--big{padding:14px;margin:-14px}
 
+/* 2つのバッジ(左 App Store・右 Google Play。TB-613):横に並べ、入らない幅では縦に(折り返す)。間はバッジの高さの4分の1。
+   Google の画像は上下に透明の余白(250px のうち上下 29px ずつ)を含むので、そのぶんを外の余白を負にして詰め、見た目の高さを App Store のバッジとそろえる(48px → 画像は 62.5px) */
+.stores{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.stores--big{gap:14px;justify-content:center}
+@media (max-width:389px){.stores--big{flex-direction:column}} /* 2つで 355px+余白が入らない幅は縦(押せる広がりのはみ出しも防ぐ。TB-613) */
+.stores .store{flex:none;line-height:0}
+.store--play img{height:62.5px;margin:-7.25px 0}
+.store--play.store--big img{height:72.92px;margin:-8.46px 0}
+
 /* ボタン(緑=押す・進む) */
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:var(--radius-pill);background:var(--accent-face);color:var(--on-accent);font-weight:700;font-size:16px;text-decoration:none;border:0;cursor:pointer}
 .link{color:var(--accent);font-weight:700;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
@@ -124,31 +133,38 @@ main:has(> .end:last-child) ~ .ft{border-top:0}
 /* ==== 案2 1枚の画面を指して見せる・押すと開く ==== */
 .s2-hero{padding-top:24px;padding-bottom:18px}
 .s2-kind{font-size:14px;font-weight:700;color:var(--sub)}
-.s2-h1{font-size:30px;line-height:1.4;margin-top:4px}
+.s2-h1{font-size:min(30px,calc((100vw - 32px) / 10.4));/* 「みんなで地図の上で。」10文字が、幅 320 でも1行に入る大きさ(幅 344 から 30px) */line-height:1.4;margin-top:4px}
 .s2-lead{margin-top:8px;font-size:15px}
-.s2-store{margin-top:18px;display:flex;align-items:center;gap:20px}
+.s2-store{margin-top:18px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 .s2-free{font-size:13px}
 
-.anno{display:grid;grid-template-columns:176px 1fr;gap:14px;align-items:center;padding-bottom:40px}
+.anno{display:grid;grid-template-columns:176px 1fr;gap:14px;align-items:start;padding-bottom:40px} /* スマホ:4つの行はスマホの画面より長いので、上をそろえる(前は真ん中。最初の画面に画面写真が入るように。TB-613) */
 .anno-fig{position:relative;margin:0}
-.pin{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:0;background:transparent;cursor:pointer;padding:0;display:grid;place-items:center;font:inherit;font-size:15px;font-weight:900;color:var(--on-accent)}
-.pin::before{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--accent-face);box-shadow:0 0 0 3px var(--bg),0 2px 6px rgb(var(--shade-rgb) / .3)}
+.pin{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:0;background:transparent;cursor:pointer;padding:0;display:grid;place-items:center;font:inherit;font-size:14px;font-weight:900;color:var(--on-accent)}
+/* 丸の大きさ:--pr=面の半径・--pw=白い輪・--pg=緑の輪(動きを減らす設定)まで。2.1 の予定の行は前より低いので、スマホの幅では前(14・3・6)より小さくして、②③が重ならないようにした(TB-613) */
+.pin{--pr:12px;--pw:2.5px;--pg:5px}
+@media (min-width:760px){.pin{--pr:14px;--pw:3px;--pg:6px;font-size:15px}}
+@media (max-width:359px){.pin{--pr:10px;--pw:2px;--pg:3.5px;font-size:12px}}
+.pin::before{content:"";position:absolute;inset:calc(22px - var(--pr));border-radius:50%;background:var(--accent-face);box-shadow:0 0 0 var(--pw) var(--bg),0 2px 6px rgb(var(--shade-rgb) / .3)}
 .pin{isolation:isolate}
 .pin::before{z-index:-1;transition:transform .25s,box-shadow .25s}
-/* ①地図の印・②移動時間の行・③予約の入った行を指す(一番上の画面の中の位置。画面を撮り直したら合わせる) */
+/* ①地図の印・②移動時間の行・③予約の入った行・④チャットの丸を指す(一番上の画面の中の位置。画面を撮り直したら合わせる) */
 /* --x=指す物の右の端・--y=指す物の上下の真ん中(一番上の画面の画像の中の割合。撮ったときの部品の位置から page.mjs が計算する。TB-466・TB-467)。
    丸は枠(.anno-fig)の中に置くので、スマホの枠のふち --f(7px)を足す。下のふち --fb は、タブバーの所で切った枠では 0(TB-467 から一番上は切らない) */
 .anno-fig{--f:7px;--fb:7px}
 .anno-fig:has(> .phone--cut){--fb:0px}
-/* 丸は指す物の右の端からずらす(TB-467):--dx=丸の半径(面 14px+まわりの輪 6px)+すき間 2px。data-side="r" は外の右・"l" は中の右端 */
-.pin{--dx:22px;left:calc(var(--f) + (100% - 2 * var(--f)) * var(--x) + var(--dx));top:calc(var(--f) + (100% - var(--f) - var(--fb)) * var(--y))}
-.pin[data-side="l"]{--dx:-22px}
+/* 丸は指す物の右の端からずらす(TB-467):--dx=丸の半径(面 --pr+まわりの輪 --pg)+すき間 2px。data-side="r" は外の右・"l" は中の右端 */
+.pin{--dx:calc(var(--pr) + var(--pg) + 2px);left:calc(var(--f) + (100% - 2 * var(--f)) * var(--x) + var(--dx));top:calc(var(--f) + (100% - var(--f) - var(--fb)) * var(--y))}
+.pin[data-side="l"]{--dx:calc(-1 * (var(--pr) + var(--pg) + 2px))}
+/* ④(チャットの丸のすぐ下。TB-613):--x=指す物の左右の真ん中・--y=下の端。スマホの幅では、丸が画面の外(スマホの枠)にかからないよう左へ 3px */
+.pin[data-side="b"]{--dx:-3px;top:calc(var(--f) + (100% - var(--f) - var(--fb)) * var(--y) + var(--pr) + var(--pg) + 2px)}
+@media (min-width:760px){.pin[data-side="b"]{--dx:0px}}
 /* ひとめぐりの輪:1つにつき1回だけ(top.js が .is-ring を付けて外す)。動きの名前は ring(前の案2の繰り返す波紋 ping と分ける。TB-459) */
-.pin::after{content:"";position:absolute;inset:4px;border-radius:50%;border:2px solid var(--accent);opacity:0;display:none}
+.pin::after{content:"";position:absolute;inset:calc(18px - var(--pr));border-radius:50%;border:2px solid var(--accent);opacity:0;display:none}
 .pin.is-ring::after{display:block;animation:ring 1.6s ease-out 1 both}
 @keyframes ring{0%{transform:scale(.8);opacity:.9}70%,100%{transform:scale(1.6);opacity:0}}
-/* 動きを減らす設定:ひとめぐりはせず、①②③の丸のまわりに緑の輪を出したまま止める */
-.still .pin::before{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--accent)}
+/* 動きを減らす設定:ひとめぐりはせず、①②③④の丸のまわりに緑の輪を出したまま止める */
+.still .pin::before{box-shadow:0 0 0 var(--pw) var(--bg),0 0 0 var(--pg) var(--accent)}
 .anno-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .anno-item{width:100%;text-align:left;border:0;background:none;padding:6px 0;font:inherit;color:var(--text);display:grid;grid-template-columns:26px 1fr;gap:8px;cursor:pointer;min-height:44px}
 .anno-item .no{width:26px;height:26px;border-radius:50%;background:var(--accent-face);color:var(--on-accent);font-size:14px;font-weight:900;display:grid;place-items:center;margin-top:2px}
@@ -160,8 +176,9 @@ main:has(> .end:last-child) ~ .ft{border-top:0}
 @media (min-width:760px){
   .s2-hero{padding-top:56px;text-align:center}
   .s2-h1{font-size:46px}
-  .s2-store{justify-content:center}
-  .anno{grid-template-columns:300px 360px;justify-content:center;gap:48px}
+  .s2-store{align-items:center}
+  .stores{justify-content:center}
+  .anno{align-items:center;grid-template-columns:300px 360px;justify-content:center;gap:48px}
   .anno-item b{font-size:20px}
 }
 
@@ -173,12 +190,11 @@ main:has(> .end:last-child) ~ .ft{border-top:0}
 .tile--wide .tile-img{height:150px}
 .tile-img img{width:100%;height:auto;transition:transform 1.6s ease-in-out}
 /* 横長のタイルも画面は横幅いっぱい(左右に灰色の帯を作らない。旅の表紙と題名が見える位置。直す1回目) */
-.pos-wide img{transform:translateY(-6%)}
-.pos-mid img{transform:translateY(-30%)}
+.pos-wide img{transform:translateY(-8.8%)} /* 旅行の名前と日にちが見える所(2.1 の画面の高さに合わせた。TB-613) */
+.pos-mid img{transform:translateY(-39%)}
 .pos-compare img{transform:translateY(-45%)}
 .pos-top2 img{transform:translateY(-6%)}
 .pos-la img{transform:translateY(-64%)}
-.pos-bottom img{transform:translateY(-58%)}
 .tile-t{display:flex;align-items:center;flex-wrap:wrap;gap:4px;padding:10px 34px 10px 12px;font-size:14px;font-weight:700;line-height:1.4;position:relative;min-height:56px}
 .tile-t .tag{margin-left:0}
 .tile-t .ask{width:100%;margin-bottom:0}
@@ -190,7 +206,7 @@ main:has(> .end:last-child) ~ .ft{border-top:0}
 .info .info-d{display:block;font-size:12px;color:var(--sub);line-height:1.5}
 .info i{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--accent);font-weight:900}
 .tile-t i,.info i{transition:transform .25s}
-@media (min-width:760px){.tile-grid{grid-template-columns:repeat(4,1fr)}.tile-img{height:150px}}
+@media (min-width:760px){.tile-grid{grid-template-columns:repeat(4,1fr)}.tile-img{height:150px}.pos-wide img{transform:translateY(-16.2%)}.pos-compare img{transform:translateY(-47.5%)}}
 .s2-guide{padding-top:40px;padding-bottom:16px}
 
 /* 押すと開く窓:押した所から大きく広がり、上を少し空けたカードになる(うしろは暗く・上の角だけ丸く。TB-461)。
@@ -221,13 +237,18 @@ main:has(> .end:last-child) ~ .ft{border-top:0}
 .sh-phone{width:230px;margin:0 auto}
 .sh-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
 .sh-pair .sh-phone{width:100%}
-.hl{position:absolute;left:14.5%;width:27%;height:4.4%;border:3px solid var(--yellow);border-radius:10px;opacity:0;animation:hl 4.5s infinite}
-.hl1{top:39.4%}.hl2{top:54.2%;animation-delay:.5s}.hl3{top:69.9%;animation-delay:1s}
+/* 枠の位置(left・top・width・height)は、撮ったときの札の位置から page.mjs が書く(TB-613) */
+.hl{position:absolute;border:3px solid var(--yellow);border-radius:10px;opacity:0;animation:hl 4.5s infinite}
+.hl2{animation-delay:.5s}.hl3{animation-delay:1s}
 @keyframes hl{0%,8%{opacity:0;transform:scale(1.15)}18%,80%{opacity:1;transform:scale(1)}100%{opacity:0}}
 /* 予約の窓:探す・控える・比べるを縦に(札は言葉。①②③にしない) */
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:28px}
 .step-t{font-size:15px;font-weight:700;margin-bottom:10px;line-height:1.6}
 .step-t .len{margin:0 8px 0 0;vertical-align:1px}
+/* ④:画面ごとに見出しと説明(TB-613) */
+.steps--h{gap:36px}
+.step-h{font-family:var(--font-head);font-weight:var(--fw-head);font-size:18px;line-height:1.5}
+.step-d{text-wrap:pretty;font-size:15px;margin:4px 0 12px}
 /* 開いている間、うしろのページを今の位置で止める(TB-461。top は top.js が入れる) */
 html.lock{overflow:hidden;overscroll-behavior:none}
 html.lock body{position:fixed;left:0;right:0;width:100%;overflow:hidden;overscroll-behavior:none}
@@ -295,7 +316,8 @@ html.lock body{position:fixed;left:0;right:0;width:100%;overflow:hidden;overscro
 .ai-steps .sh-phone{margin:0}
 .ai-down{color:var(--sub);display:grid;place-items:center;height:32px}
 
-/* /app(App Store のトコリコのページへ移す) */
+/* /app(App Store・Google Play のトコリコのページへ移す) */
 .app-page{max-width:560px;margin:0 auto;padding:56px var(--gutter);text-align:center;display:grid;gap:14px;justify-items:center}
 .app-page img{border-radius:20px}
 .app-page h1{font-size:22px;font-weight:900;line-height:1.5}
+@media (max-width:359px){.anno{grid-template-columns:140px 1fr;gap:12px}}

@@ -305,14 +305,14 @@
 
   if (still) return;
 
-  // ---- ひとめぐり:①②③が見えたら1回だけ、①→②→③の順に画面の上の丸に輪(1つにつき1回)・右の一言が白い線の枠で光る。③のあとは止まる。タイルは灯らない(TB-458) ----
+  // ---- ひとめぐり:①②③④が見えたら1回だけ、①→②→③→④の順に画面の上の丸に輪(1つにつき1回)・右の一言が白い線の枠で光る。④のあとは止まる(④は TB-613)。タイルは灯らない(TB-458) ----
   // 一番上の画面の写真を読み終えてから始める(読む前に光ると、丸だけが空の枠の上で光るため)
   var anno = $('.anno'), pins = $$('.pin'), items = $$('.anno-item');
-  if (anno && pins.length === 3 && items.length === 3) {
+  if (anno && pins.length && pins.length === items.length) {
     whenSeen(anno, .6, function(){
       loaded($('.anno-map')).then(function(){
         var p = Promise.resolve();
-        [0, 1, 2].forEach(function(i){
+        pins.forEach(function(_, i){
           p = p.then(function(){ pins[i].classList.add('is-ring'); items[i].classList.add('is-lit'); return wait(1400); })
             .then(function(){ pins[i].classList.remove('is-ring'); items[i].classList.remove('is-lit'); return wait(200); });
         });
