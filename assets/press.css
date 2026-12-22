@@ -1,0 +1,20 @@
+/* 画像のダウンロードのページ(/press/)だけの並び(TB-620)。色・字・面・バッジは top.css の部品のまま */
+.pr{max-width:760px;padding-top:36px;padding-bottom:64px}
+.pr-h1{font-family:var(--font-head);font-weight:var(--fw-head);font-size:28px;line-height:1.4}
+.pr-about{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:20px 0 0}
+.pr-about dt{font-weight:700;white-space:nowrap}
+.pr-about dd{margin:0}
+.pr section{margin-top:56px}
+.pr .sec-lead{margin-top:4px;font-size:14px}
+/* どの幅でも3つずつ(9枚が3段で空きなく並ぶ) */
+.pr-grid{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 12px}
+.pr-item{display:flex;flex-direction:column;height:100%;text-decoration:none;color:var(--text)}
+.pr-item .shot{display:block}
+.pr-name{margin-top:8px;font-size:13px;line-height:1.5;font-weight:700}
+.pr-save{margin-top:auto;min-height:32px;display:flex;flex-wrap:wrap;align-items:center;column-gap:4px;font-size:13px;font-weight:700;color:var(--accent)}
+.pr-save .sub{font-weight:500;font-size:12px}
+.pr-item:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:var(--radius-card)}
+.pr-grid--icon .shot{border:0;border-radius:22.5%}
+.pr-mail{margin-top:24px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:12px}
+.pr-mail a{min-height:44px;display:inline-flex;align-items:center;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+@media (min-width:760px){.pr-h1{font-size:36px}.pr-grid{gap:32px 24px}.pr-name,.pr-save{font-size:14px}}
