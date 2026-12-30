@@ -23,7 +23,7 @@
       }
     });
     var b = document.getElementById('themeBtn');
-    if (b) b.setAttribute('aria-label', t === 'dark' ? '昼の見た目に切り替える' : '夜の見た目に切り替える');
+    if (b) b.setAttribute('aria-label', b.getAttribute(t === 'dark' ? 'data-to-light' : 'data-to-dark'));
   }
   window.tcTheme = theme;
   var btn = document.getElementById('themeBtn');

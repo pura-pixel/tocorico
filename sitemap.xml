@@ -1,7 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://tocorico.jp/</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tocorico.jp/terms.html</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tocorico.jp/privacy.html</loc><lastmod>2026-12-21</lastmod></url>
-  <url><loc>https://tocorico.jp/tokushoho.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://tocorico.jp/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://tocorico.jp/en/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://tocorico.jp/ko/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://tocorico.jp/zh-hant/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://tocorico.jp/terms.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://tocorico.jp/en/terms.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://tocorico.jp/ko/terms.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://tocorico.jp/zh-hant/terms.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://tocorico.jp/privacy.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://tocorico.jp/en/privacy.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://tocorico.jp/ko/privacy.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://tocorico.jp/zh-hant/privacy.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://tocorico.jp/tokushoho.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://tocorico.jp/en/tokushoho.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://tocorico.jp/ko/tokushoho.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://tocorico.jp/zh-hant/tokushoho.html</loc><lastmod>2026-12-30</lastmod></url>
 </urlset>

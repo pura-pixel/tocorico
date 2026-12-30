@@ -29,6 +29,11 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--text);font-family:"Zen Kaku Gothic New",system-ui,-apple-system,sans-serif;font-weight:500;font-size:16px;line-height:1.7;overflow-x:hidden}
+/* 韓国語・繁体字は端末の標準の書体(Zen Kaku・M PLUS は字がそろわず、1文の中で書体が混ざるため。TB-646)。韓国語は空白でだけ折る(アプリの tokens.css と同じ) */
+:root:lang(ko){--font-head:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
+:root:lang(zh-Hant){--font-head:system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+:root:lang(ko) body,:root:lang(zh-Hant) body{font-family:var(--font-head)}
+:root:lang(ko) body{word-break:keep-all;overflow-wrap:break-word}
 img,video{display:block;max-width:100%}
 a{color:inherit}
 h1,h2,h3,p{margin:0}
@@ -60,9 +65,12 @@ h1,h2,h3,p{margin:0}
 .stores{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .stores--big{gap:14px;justify-content:center}
 @media (max-width:389px){.stores--big{flex-direction:column}} /* 2つで 355px+余白が入らない幅は縦(押せる広がりのはみ出しも防ぐ。TB-613) */
+@media (max-width:419px){:is(:lang(en),:lang(ko)) .stores--big{flex-direction:column}} /* 英語・韓国語の App Store のバッジは幅が広い(2つで 412px まで。TB-652) */
 .stores .store{flex:none;line-height:0}
 .store--play img{height:62.5px;margin:-7.25px 0}
 .store--play.store--big img{height:72.92px;margin:-8.46px 0}
+:lang(en) .store--play img{height:71.43px;margin:-11.71px;max-width:none} /* 英語の画像だけ、まわりの透明の余白が広い(左右にもある。TB-652) */
+:lang(en) .store--play.store--big img{height:83.33px;margin:-13.67px}
 
 /* ボタン(緑=押す・進む) */
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:var(--radius-pill);background:var(--accent-face);color:var(--on-accent);font-weight:700;font-size:16px;text-decoration:none;border:0;cursor:pointer}
@@ -115,6 +123,8 @@ main:has(> .end:last-child) ~ .ft{border-top:0}
 .ft-in{max-width:var(--max);margin:0 auto;padding:0 var(--gutter);display:grid;gap:8px;justify-items:center;text-align:center}
 .ft nav{display:flex;flex-wrap:wrap;justify-content:center;column-gap:16px}
 .ft nav a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.ft .langs span{min-height:44px;display:inline-flex;align-items:center;color:var(--text)} /* 言語の切り替え(TB-640)。今の言語は押せない字 */
+.ft .tm{max-width:640px;font-size:12px;line-height:1.6;text-align:left} /* 商標のクレジット(TB-653) */
 .ft .sns{display:flex;gap:8px}
 .ft .sns a{width:44px;height:44px;display:grid;place-items:center;color:var(--text)}
 
