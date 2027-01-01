@@ -37,6 +37,7 @@
     "update": true,
     "updateOlderThan": "2.2",
     "push": true,
+    "pushForce": true,
     "pushTitle": "割り勘ができるようになりました！",
     "pushBody": "費用と払った人を入れるだけで、だれがだれにいくら払えばいいかが分かります。ウィジェットと予定の通知も無料で使えるようになりました。チェックしてみてください！"
   }
